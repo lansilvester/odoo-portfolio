@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_education_program_user,education.program.user,model_education_program,base.group_user,1,0,0,0
+access_education_program_manager,education.program.manager,model_education_program,base.group_system,1,1,1,1
+access_education_enrollment_user,education.enrollment.user,model_education_enrollment,base.group_user,1,0,0,0
+access_education_enrollment_manager,education.enrollment.manager,model_education_enrollment,base.group_system,1,1,1,1
+access_education_program_tag_user,education.program.tag.user,model_education_program_tag,base.group_user,1,0,0,0
+access_education_program_tag_manager,education.program.tag.manager,model_education_program_tag,base.group_system,1,1,1,1
+access_education_program_report_user,education.program.report.user,model_education_program_report,base.group_user,1,0,0,0

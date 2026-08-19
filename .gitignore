@@ -1,0 +1,26 @@
+# Odoo
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+.DS_Store
+
+# Docker
+docker-compose.override.yml
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Obsidian
+.obsidian/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Nested duplicate
+odoo-portfolio/

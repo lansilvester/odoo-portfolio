@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- ========== PROGRAM VIEWS ========== -->
+
+        <!-- Tree View -->
+        <record id="education_program_view_tree" model="ir.ui.view">
+            <field name="name">education.program.tree</field>
+            <field name="model">education.program</field>
+            <field name="arch" type="xml">
+                <tree string="Program Pendidikan" decoration-info="state == 'draft'" decoration-success="state == 'active'" decoration-danger="state == 'closed'">
+                    <field name="sequence" widget="handle"/>
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="level"/>
+                    <field name="category"/>
+                    <field name="price" widget="monetary"/>
+                    <field name="capacity"/>
+                    <field name="enrolled_count"/>
+                    <field name="available_slots"/>
+                    <field name="state" widget="badge"/>
+                    <field name="website_published" widget="boolean_toggle"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="education_program_view_form" model="ir.ui.view">
+            <field name="name">education.program.form</field>
+            <field name="model">education.program</field>
+            <field name="arch" type="xml">
+                <form string="Program Pendidikan">
+                    <header>
+                        <button name="action_activate" type="object" string="Aktifkan" class="oe_highlight" invisible="state != 'draft'"/>
+                        <button name="action_close" type="object" string="Tutup" invisible="state == 'closed'"/>
+                        <button name="action_create_product" type="object" string="Buat Produk eCommerce" class="oe_highlight" invisible="product_id"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <field name="product_id" invisible="1"/>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                                <field name="website_published" widget="button_toggle"/>
+                            </button>
+                        </div>
+                        <field name="image_1920" widget="image" class="oe_avatar"/>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" placeholder="Nama Program"/>
+                            </h1>
+                            <label for="code"/>
+                            <h2>
+                                <field name="code" placeholder="Kode Program"/>
+                            </h2>
+                        </div>
+                        <group>
+                            <group string="Informasi Program">
+                                <field name="level"/>
+                                <field name="category"/>
+                                <field name="date_start"/>
+                                <field name="date_end"/>
+                                <field name="responsible_id"/>
+                            </group>
+                            <group string="Biaya &amp; Kuota">
+                                <field name="price" widget="monetary"/>
+                                <field name="monthly_fee" widget="monetary"/>
+                                <field name="capacity"/>
+                                <field name="enrolled_count"/>
+                                <field name="available_slots"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Deskripsi" name="description">
+                                <field name="description" placeholder="Deskripsi program pendidikan..."/>
+                            </page>
+                            <page string="Pendaftaran" name="enrollments">
+                                <field name="enrollment_ids">
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="student_name"/>
+                                        <field name="student_nisn"/>
+                                        <field name="enrollment_date"/>
+                                        <field name="state" widget="badge"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Pengajar" name="teachers">
+                                <field name="teacher_ids" widget="many2many_tags"/>
+                            </page>
+                            <page string="Tags" name="tags">
+                                <field name="tag_ids" widget="many2many_tags"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="education_program_view_search" model="ir.ui.view">
+            <field name="name">education.program.search</field>
+            <field name="model">education.program</field>
+            <field name="arch" type="xml">
+                <search string="Program Pendidikan">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <separator/>
+                    <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                    <filter string="Aktif" name="active_program" domain="[('state', '=', 'active')]"/>
+                    <filter string="Penuh" name="full" domain="[('state', '=', 'full')]"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter string="Jenjang" name="group_level" context="{'group_by': 'level'}"/>
+                        <filter string="Kategori" name="group_category" context="{'group_by': 'category'}"/>
+                        <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_education_program" model="ir.actions.act_window">
+            <field name="name">Program Pendidikan</field>
+            <field name="res_model">education.program</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="education_program_view_search"/>
+            <field name="context">{'search_default_active_program': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Belum ada program pendidikan
+                </p>
+                <p>Buat program pendidikan baru untuk Yayasan Pendidikan Lokon.</p>
+            </field>
+        </record>
+
+        <!-- Menu -->
+        <menuitem id="menu_education_root" name="Pendidikan" sequence="30" web_icon="lokon_education,static/description/icon.png"/>
+        <menuitem id="menu_education_program" name="Program Pendidikan" parent="menu_education_root" action="action_education_program" sequence="10"/>
+
+        <!-- ========== ENROLLMENT VIEWS ========== -->
+
+        <!-- Tree View -->
+        <record id="education_enrollment_view_tree" model="ir.ui.view">
+            <field name="name">education.enrollment.tree</field>
+            <field name="model">education.enrollment</field>
+            <field name="arch" type="xml">
+                <tree string="Pendaftaran Siswa" decoration-info="state == 'draft'" decoration-success="state in ('confirmed', 'paid', 'active')">
+                    <field name="name"/>
+                    <field name="student_name"/>
+                    <field name="student_nisn"/>
+                    <field name="program_id"/>
+                    <field name="enrollment_date"/>
+                    <field name="parent_name"/>
+                    <field name="state" widget="badge"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="education_enrollment_view_form" model="ir.ui.view">
+            <field name="name">education.enrollment.form</field>
+            <field name="model">education.enrollment</field>
+            <field name="arch" type="xml">
+                <form string="Pendaftaran Siswa">
+                    <header>
+                        <button name="action_confirm" type="object" string="Konfirmasi" class="oe_highlight" invisible="state != 'draft'"/>
+                        <button name="action_pay" type="object" string="Tandai Dibayar" class="oe_highlight" invisible="state != 'confirmed'"/>
+                        <button name="action_activate" type="object" string="Aktifkan" class="oe_highlight" invisible="state != 'paid'"/>
+                        <button name="action_cancel" type="object" string="Batalkan" invisible="state in ('cancelled', 'active')"/>
+                        <button name="action_draft" type="object" string="Kembali ke Draft" invisible="state != 'cancelled'"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Data Siswa">
+                                <field name="student_name"/>
+                                <field name="student_nisn"/>
+                                <field name="student_birth_date"/>
+                                <field name="student_gender"/>
+                                <field name="student_address" placeholder="Alamat lengkap siswa..."/>
+                            </group>
+                            <group string="Data Orang Tua">
+                                <field name="parent_name"/>
+                                <field name="parent_phone"/>
+                                <field name="parent_email"/>
+                                <field name="parent_address" placeholder="Alamat lengkap orang tua..."/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Program &amp; Pembayaran">
+                                <field name="program_id"/>
+                                <field name="program_level"/>
+                                <field name="enrollment_date"/>
+                                <field name="payment_method"/>
+                            </group>
+                            <group string="Lainnya">
+                                <field name="company_id"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Catatan" name="notes">
+                                <field name="notes" placeholder="Catatan tambahan..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="education_enrollment_view_search" model="ir.ui.view">
+            <field name="name">education.enrollment.search</field>
+            <field name="model">education.enrollment</field>
+            <field name="arch" type="xml">
+                <search string="Pendaftaran Siswa">
+                    <field name="name"/>
+                    <field name="student_name"/>
+                    <field name="program_id"/>
+                    <separator/>
+                    <filter string="Draft" name="enroll_draft" domain="[('state', '=', 'draft')]"/>
+                    <filter string="Dikonfirmasi" name="enroll_confirmed" domain="[('state', '=', 'confirmed')]"/>
+                    <filter string="Aktif" name="enroll_active" domain="[('state', '=', 'active')]"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter string="Program" name="group_program" context="{'group_by': 'program_id'}"/>
+                        <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_education_enrollment" model="ir.actions.act_window">
+            <field name="name">Pendaftaran Siswa</field>
+            <field name="res_model">education.enrollment</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="education_enrollment_view_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Belum ada pendaftaran siswa
+                </p>
+                <p>Buat pendaftaran baru untuk program pendidikan.</p>
+            </field>
+        </record>
+
+        <menuitem id="menu_education_enrollment" name="Pendaftaran Siswa" parent="menu_education_root" action="action_education_enrollment" sequence="20"/>
+    </data>
+</odoo>

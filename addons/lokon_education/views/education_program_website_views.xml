@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Website Program List Template -->
+        <template id="programs_page" name="Program Pendidikan">
+            <t t-call="website.layout">
+                <div id="wrap" class="oe_structure">
+                    <div class="container py-5">
+                        <div class="row mb-4">
+                            <div class="col text-center">
+                                <h1 class="o_default_snippet_text">Program Pendidikan</h1>
+                                <p class="lead text-muted o_default_snippet_text">Yayasan Pendidikan Lokon</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <t t-foreach="programs" t-as="program">
+                                <div class="col-lg-4 col-md-6 mb-4">
+                                    <div class="card h-100 shadow-sm">
+                                        <t t-if="program.image_1920">
+                                            <img t-attf-src="/web/image/education.program/#{program.id}/image_1920/400x300" class="card-img-top" t-att-alt="program.name"/>
+                                        </t>
+                                        <t t-else="">
+                                            <div class="card-img-top bg-primary d-flex align-items-center justify-content-center" style="height: 200px;">
+                                                <i class="fa fa-graduation-cap fa-3x text-white"/>
+                                            </div>
+                                        </t>
+                                        <div class="card-body">
+                                            <h5 class="card-title">
+                                                <t t-esc="program.name"/>
+                                            </h5>
+                                            <p class="card-text text-muted">
+                                                <t t-esc="program.short_description or program.description[:100]"/>
+                                            </p>
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <span class="badge bg-info">
+                                                    <t t-esc="dict(program._fields['level'].selection).get(program.level)"/>
+                                                </span>
+                                                <span class="badge bg-secondary">
+                                                    <t t-esc="dict(program._fields['category'].selection).get(program.category)"/>
+                                                </span>
+                                            </div>
+                                            <p class="text-primary fw-bold mb-0">
+                                                Rp <t t-esc="'{:,.0f}'.format(program.price)"/>
+                                            </p>
+                                        </div>
+                                        <div class="card-footer bg-white">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <small class="text-muted">
+                                                    <t t-if="program.available_slots > 0">
+                                                        <t t-esc="program.available_slots"/> kursi tersisa
+                                                    </t>
+                                                    <t t-else="">
+                                                        <span class="text-danger">Penuh</span>
+                                                    </t>
+                                                </small>
+                                                <a t-attf-href="/program/#{program.id}" class="btn btn-sm btn-outline-primary">
+                                                    Detail
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </template>
+
+        <!-- Website Program Detail Template -->
+        <template id="program_detail" name="Detail Program">
+            <t t-call="website.layout">
+                <div id="wrap" class="oe_structure">
+                    <div class="container py-5">
+                        <div class="row">
+                            <div class="col-lg-8">
+                                <t t-if="program.image_1920">
+                                    <img t-attf-src="/web/image/education.program/#{program.id}/image_1920/800x400" class="img-fluid rounded mb-4" t-att-alt="program.name"/>
+                                </t>
+                                <h1 class="mb-3">
+                                    <t t-esc="program.name"/>
+                                </h1>
+                                <div class="d-flex gap-2 mb-3">
+                                    <span class="badge bg-info">
+                                        <t t-esc="dict(program._fields['level'].selection).get(program.level)"/>
+                                    </span>
+                                    <span class="badge bg-secondary">
+                                        <t t-esc="dict(program._fields['category'].selection).get(program.category)"/>
+                                    </span>
+                                </div>
+                                <div class="mb-4">
+                                    <t t-esc="program.description" t-options="{'widget': 'html'}"/>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="card shadow-sm">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Informasi Pendaftaran</h5>
+                                        <table class="table table-borderless">
+                                            <tr>
+                                                <td class="text-muted">Biaya</td>
+                                                <td class="fw-bold">Rp <t t-esc="'{:,.0f}'.format(program.price)"/></td>
+                                            </tr>
+                                            <tr t-if="program.monthly_fee > 0">
+                                                <td class="text-muted">SPP/Bulan</td>
+                                                <td class="fw-bold">Rp <t t-esc="'{:,.0f}'.format(program.monthly_fee)"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted">Kuota</td>
+                                                <td><t t-esc="program.capacity"/> orang</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted">Tersisa</td>
+                                                <td>
+                                                    <t t-if="program.available_slots > 0">
+                                                        <span class="text-success"><t t-esc="program.available_slots"/> kursi</span>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <span class="text-danger">Penuh</span>
+                                                    </t>
+                                                </td>
+                                            </tr>
+                                            <tr t-if="program.date_start">
+                                                <td class="text-muted">Mulai</td>
+                                                <td><t t-esc="program.date_start.strftime('%d %B %Y')"/></td>
+                                            </tr>
+                                        </table>
+                                        <a t-if="program.available_slots > 0 and program.product_id"
+                                           t-attf-href="/shop?add_to_cart=#{program.product_id.id}"
+                                           class="btn btn-primary w-100 mt-2">
+                                            <i class="fa fa-shopping-cart"/> Daftar Sekarang
+                                        </a>
+                                        <a t-if="program.available_slots > 0 and not program.product_id"
+                                           t-attf-href="/program/#{program.id}/enroll"
+                                           class="btn btn-primary w-100 mt-2">
+                                            <i class="fa fa-pencil"/> Daftar Sekarang
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <a href="/programs" class="btn btn-outline-secondary">
+                                <i class="fa fa-arrow-left"/> Kembali ke Daftar Program
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </template>
+
+    </data>
+</odoo>
