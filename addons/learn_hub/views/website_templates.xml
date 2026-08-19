@@ -1,0 +1,530 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ========================================== -->
+        <!-- LANDING PAGE                               -->
+        <!-- ========================================== -->
+        <template id="landing_page" name="LearnHub Landing Page">
+            <t t-call="website.layout">
+                <div id="wrap" class="oe_structure">
+
+                    <!-- HERO SECTION -->
+                    <section class="oe_cover" style="background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%); min-height: 90vh; display: flex; align-items: center;">
+                        <div class="container">
+                            <div class="row align-items-center">
+                                <div class="col-lg-7 text-white py-5">
+                                    <h1 class="display-3 fw-bold mb-4" style="line-height: 1.2;">
+                                        Upgrade Skill<br/>
+                                        <span style="color: #00d2ff;">Coding</span> &amp;
+                                        <span style="color: #7b2ff7;">Networking</span> Anda
+                                    </h1>
+                                    <p class="lead mb-4" style="color: #b8c6db; max-width: 550px;">
+                                        Belajar coding dan networking dari nol hingga mahir.
+                                        Kurikulum bertingkat yang dirancang untuk membawa Anda
+                                        dari pemula menjadi profesional yang siap kerja.
+                                    </p>
+                                    <div class="d-flex gap-3 flex-wrap">
+                                        <a href="/curriculum" class="btn btn-primary btn-lg px-5 py-3" style="background: linear-gradient(90deg, #00d2ff, #7b2ff7); border: none; border-radius: 12px; font-weight: 600;">
+                                            Mulai Belajar Sekarang
+                                        </a>
+                                        <a href="#paths" class="btn btn-outline-light btn-lg px-5 py-3" style="border-radius: 12px;">
+                                            Lihat Kurikulum
+                                        </a>
+                                    </div>
+                                    <div class="d-flex gap-4 mt-5">
+                                        <div>
+                                            <h3 class="fw-bold text-white mb-0">50+</h3>
+                                            <small style="color: #8892b0;">Materi Pembelajaran</small>
+                                        </div>
+                                        <div>
+                                            <h3 class="fw-bold text-white mb-0">10+</h3>
+                                            <small style="color: #8892b0;">Teknologi</small>
+                                        </div>
+                                        <div>
+                                            <h3 class="fw-bold text-white mb-0">100%</h3>
+                                            <small style="color: #8892b0;">Praktik Langsung</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-5 text-center d-none d-lg-block">
+                                    <div style="font-size: 200px; opacity: 0.15; color: #00d2ff;">
+                                        <i class="fa fa-rocket"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- WHY US SECTION -->
+                    <section class="py-5" style="background: #f8f9fa;">
+                        <div class="container py-5">
+                            <div class="text-center mb-5">
+                                <h2 class="fw-bold">Kenapa Belajar di <span style="color: #7b2ff7;">LearnHub</span>?</h2>
+                                <p class="text-muted lead">Kami bukan sekadar platform kursus online. Kami merancang pengalaman belajar yang efektif.</p>
+                            </div>
+                            <div class="row g-4">
+                                <div class="col-md-4">
+                                    <div class="card h-100 border-0 shadow-sm text-center p-4" style="border-radius: 16px;">
+                                        <div class="card-body">
+                                            <div class="mb-3" style="width: 70px; height: 70px; background: linear-gradient(135deg, #00d2ff22, #7b2ff722); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;">
+                                                <i class="fa fa-sitemap fa-2x" style="color: #7b2ff7;"/>
+                                            </div>
+                                            <h5 class="fw-bold">Kurikulum Bertingkat</h5>
+                                            <p class="text-muted">Setiap jalur belajar dirancang berjenjang — dari dasar hingga lanjutan. Tidak ada yang terlewat.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card h-100 border-0 shadow-sm text-center p-4" style="border-radius: 16px;">
+                                        <div class="card-body">
+                                            <div class="mb-3" style="width: 70px; height: 70px; background: linear-gradient(135deg, #00d2ff22, #7b2ff722); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;">
+                                                <i class="fa fa-code fa-2x" style="color: #00d2ff;"/>
+                                            </div>
+                                            <h5 class="fw-bold">Praktik Nyata</h5>
+                                            <p class="text-muted">Setiap modul dilengkapi praktikum langsung. Anda bukan hanya baca teori, tapi benar-benar coding &amp; konfigurasi.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card h-100 border-0 shadow-sm text-center p-4" style="border-radius: 16px;">
+                                        <div class="card-body">
+                                            <div class="mb-3" style="width: 70px; height: 70px; background: linear-gradient(135deg, #00d2ff22, #7b2ff722); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;">
+                                                <i class="fa fa-road fa-2x" style="color: #30cfd0;"/>
+                                            </div>
+                                            <h5 class="fw-bold">Jalur Karir Jelas</h5>
+                                            <p class="text-muted">Coding dan Networking — dua jalur karir paling dicari. Kami bantu Anda sampai siap面试 interview.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CODING PATH SECTION -->
+                    <section class="py-5" id="paths">
+                        <div class="container py-5">
+                            <div class="text-center mb-5">
+                                <h2 class="fw-bold">Pilih <span style="color: #00d2ff;">Jalur Belajar</span> Anda</h2>
+                                <p class="text-muted lead">Dua jalur profesional yang bisa Anda pilih — atau ambil keduanya!</p>
+                            </div>
+                            <div class="row g-4 justify-content-center">
+                                <t t-foreach="coding_paths" t-as="path">
+                                    <div class="col-lg-5 col-md-6">
+                                        <div class="card h-100 border-0 shadow-lg overflow-hidden" style="border-radius: 20px; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='none'">
+                                            <div style="height: 8px; background: linear-gradient(90deg, #00d2ff, #7b2ff7);"/>
+                                            <div class="card-body p-5">
+                                                <div class="mb-3">
+                                                    <i t-attf-class="fa #{path.icon_class or 'fa-code'} fa-3x" style="color: #00d2ff;"/>
+                                                </div>
+                                                <h3 class="fw-bold" t-esc="path.name"/>
+                                                <p class="text-muted" t-esc="path.short_description or path.description[:150]"/>
+                                                <div class="d-flex gap-3 mb-4">
+                                                    <span class="badge bg-primary" style="font-size: 0.85em;">
+                                                        <i class="fa fa-book"/> <t t-esc="path.course_count"/> Kursus
+                                                    </span>
+                                                    <span class="badge bg-secondary" style="font-size: 0.85em;">
+                                                        <i class="fa fa-signal"/> Bertingkat
+                                                    </span>
+                                                </div>
+                                                <a t-attf-href="/curriculum/#{path.code}" class="btn btn-outline-primary w-100 py-2" style="border-radius: 10px; font-weight: 600;">
+                                                    Lihat Kurikulum <i class="fa fa-arrow-right ms-1"/>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                                <t t-foreach="networking_paths" t-as="path">
+                                    <div class="col-lg-5 col-md-6">
+                                        <div class="card h-100 border-0 shadow-lg overflow-hidden" style="border-radius: 20px; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='none'">
+                                            <div style="height: 8px; background: linear-gradient(90deg, #7b2ff7, #e44d26);"/>
+                                            <div class="card-body p-5">
+                                                <div class="mb-3">
+                                                    <i t-attf-class="fa #{path.icon_class or 'fa-network-wired'} fa-3x" style="color: #7b2ff7;"/>
+                                                </div>
+                                                <h3 class="fw-bold" t-esc="path.name"/>
+                                                <p class="text-muted" t-esc="path.short_description or path.description[:150]"/>
+                                                <div class="d-flex gap-3 mb-4">
+                                                    <span class="badge" style="background: #7b2ff7; font-size: 0.85em;">
+                                                        <i class="fa fa-book"/> <t t-esc="path.course_count"/> Kursus
+                                                    </span>
+                                                    <span class="badge bg-secondary" style="font-size: 0.85em;">
+                                                        <i class="fa fa-signal"/> Bertingkat
+                                                    </span>
+                                                </div>
+                                                <a t-attf-href="/curriculum/#{path.code}" class="btn w-100 py-2" style="border-radius: 10px; font-weight: 600; border-color: #7b2ff7; color: #7b2ff7;">
+                                                    Lihat Kurikulum <i class="fa fa-arrow-right ms-1"/>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CTA SECTION -->
+                    <section class="py-5" style="background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);">
+                        <div class="container py-5 text-center">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-8">
+                                    <h2 class="display-5 fw-bold text-white mb-4">Siap Mengubah Masa Depan Karir Anda?</h2>
+                                    <p class="lead mb-5" style="color: #b8c6db;">
+                                        Mulai perjalanan belajar Anda hari ini. Gratis untuk memulai.
+                                    </p>
+                                    <a href="/curriculum" class="btn btn-primary btn-lg px-5 py-3" style="background: linear-gradient(90deg, #00d2ff, #7b2ff7); border: none; border-radius: 12px; font-weight: 600; font-size: 1.1em;">
+                                        Jelajahi Kurikulum <i class="fa fa-arrow-right ms-2"/>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- FOOTER -->
+                    <section class="py-4" style="background: #0a0a1a;">
+                        <div class="container text-center">
+                            <p class="mb-0" style="color: #5a6072;">
+                                2026 LearnHub. Dibuat dengan <i class="fa fa-heart" style="color: #e74c3c;"/> untuk para developer Indonesia.
+                            </p>
+                        </div>
+                    </section>
+
+                </div>
+            </t>
+        </template>
+
+        <!-- ========================================== -->
+        <!-- CURRICULUM PAGE                            -->
+        <!-- ========================================== -->
+        <template id="curriculum_page" name="Kurikulum">
+            <t t-call="website.layout">
+                <div id="wrap" class="oe_structure">
+                    <section style="background: linear-gradient(135deg, #0f0c29, #302b63); padding: 80px 0 40px;">
+                        <div class="container">
+                            <h1 class="display-5 fw-bold text-white mb-3">Kurikulum <span style="color: #00d2ff;" t-esc="path.name"/></h1>
+                            <p class="lead mb-0" style="color: #b8c6db;" t-esc="path.short_description or path.description"/>
+                        </div>
+                    </section>
+                    <section class="py-5">
+                        <div class="container">
+                            <div class="row mb-4">
+                                <div class="col">
+                                    <a href="/curriculum" class="text-decoration-none">
+                                        <i class="fa fa-arrow-left"/> Kembali ke Semua Kurikulum
+                                    </a>
+                                </div>
+                            </div>
+                            <t t-foreach="courses" t-as="course" t-asf="course">
+                                <div class="card mb-4 border-0 shadow-sm" style="border-radius: 16px;">
+                                    <div class="card-body p-5">
+                                        <div class="row align-items-center">
+                                            <div class="col-md-2 text-center mb-3 mb-md-0">
+                                                <div class="d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #00d2ff22, #7b2ff722);">
+                                                    <span class="fw-bold" style="color: #7b2ff7; font-size: 1.5em;">
+                                                        <t t-esc="course.sequence"/>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-7">
+                                                <div class="d-flex align-items-center gap-2 mb-2">
+                                                    <span class="badge" style="background: #00d2ff; color: #000; font-weight: 600;">
+                                                        <t t-esc="dict(course._fields['level'].selection).get(course.level)"/>
+                                                    </span>
+                                                    <span class="text-muted small">
+                                                        <i class="fa fa-clock-o"/> <t t-esc="course.duration_weeks"/> minggu
+                                                        · <t t-esc="course.module_count"/> modul
+                                                        · <t t-esc="course.lesson_count"/> materi
+                                                    </span>
+                                                </div>
+                                                <h4 class="fw-bold mb-1" t-esc="course.name"/>
+                                                <p class="text-muted mb-0" t-esc="course.short_description or course.description[:150]"/>
+                                            </div>
+                                            <div class="col-md-3 text-md-end mt-3 mt-md-0">
+                                                <a t-attf-href="/course/#{course.id}" class="btn btn-primary px-4 py-2" style="border-radius: 10px; font-weight: 600;">
+                                                    Detail <i class="fa fa-arrow-right ms-1"/>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </section>
+                </div>
+            </t>
+        </template>
+
+        <!-- ========================================== -->
+        <!-- ALL CURRICULUM PAGE                        -->
+        <!-- ========================================== -->
+        <template id="all_curriculum_page" name="Semua Kurikulum">
+            <t t-call="website.layout">
+                <div id="wrap" class="oe_structure">
+                    <section style="background: linear-gradient(135deg, #0f0c29, #302b63); padding: 80px 0 40px;">
+                        <div class="container">
+                            <h1 class="display-5 fw-bold text-white mb-3">Semua <span style="color: #00d2ff;">Kurikulum</span></h1>
+                            <p class="lead mb-0" style="color: #b8c6db;">Pilih jalur belajar sesuai minat dan tujuan karir Anda</p>
+                        </div>
+                    </section>
+                    <section class="py-5">
+                        <div class="container">
+                            <!-- CODING SECTION -->
+                            <div class="mb-5">
+                                <div class="d-flex align-items-center gap-3 mb-4">
+                                    <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #00d2ff, #7b2ff7); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fa fa-code fa-lg text-white"/>
+                                    </div>
+                                    <h2 class="fw-bold mb-0">Coding</h2>
+                                </div>
+                                <div class="row g-4">
+                                    <t t-foreach="coding_paths" t-as="path">
+                                        <div class="col-md-6">
+                                            <a t-attf-href="/curriculum/#{path.code}" class="text-decoration-none">
+                                                <div class="card h-100 border-0 shadow-sm" style="border-radius: 16px; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='none'">
+                                                    <div style="height: 6px; background: linear-gradient(90deg, #00d2ff, #7b2ff7); border-radius: 16px 16px 0 0;"/>
+                                                    <div class="card-body p-4">
+                                                        <h5 class="fw-bold text-dark" t-esc="path.name"/>
+                                                        <p class="text-muted small mb-3" t-esc="path.short_description or path.description[:100]"/>
+                                                        <div class="d-flex gap-2 flex-wrap">
+                                                            <t t-foreach="path.course_ids" t-as="course">
+                                                                <span class="badge bg-light text-dark" style="font-weight: 500;">
+                                                                    <t t-esc="course.name"/>
+                                                                </span>
+                                                            </t>
+                                                        </div>
+                                                        <div class="mt-3">
+                                                            <span class="text-primary fw-semibold small">
+                                                                <t t-esc="path.course_count"/> Kursus <i class="fa fa-arrow-right ms-1"/>
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+
+                            <!-- NETWORKING SECTION -->
+                            <div class="mb-5">
+                                <div class="d-flex align-items-center gap-3 mb-4">
+                                    <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #7b2ff7, #e44d26); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fa fa-network-wired fa-lg text-white"/>
+                                    </div>
+                                    <h2 class="fw-bold mb-0">Networking</h2>
+                                </div>
+                                <div class="row g-4">
+                                    <t t-foreach="networking_paths" t-as="path">
+                                        <div class="col-md-6">
+                                            <a t-attf-href="/curriculum/#{path.code}" class="text-decoration-none">
+                                                <div class="card h-100 border-0 shadow-sm" style="border-radius: 16px; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='none'">
+                                                    <div style="height: 6px; background: linear-gradient(90deg, #7b2ff7, #e44d26); border-radius: 16px 16px 0 0;"/>
+                                                    <div class="card-body p-4">
+                                                        <h5 class="fw-bold text-dark" t-esc="path.name"/>
+                                                        <p class="text-muted small mb-3" t-esc="path.short_description or path.description[:100]"/>
+                                                        <div class="d-flex gap-2 flex-wrap">
+                                                            <t t-foreach="path.course_ids" t-as="course">
+                                                                <span class="badge bg-light text-dark" style="font-weight: 500;">
+                                                                    <t t-esc="course.name"/>
+                                                                </span>
+                                                            </t>
+                                                        </div>
+                                                        <div class="mt-3">
+                                                            <span class="fw-semibold small" style="color: #7b2ff7;">
+                                                                <t t-esc="path.course_count"/> Kursus <i class="fa fa-arrow-right ms-1"/>
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </t>
+        </template>
+
+        <!-- ========================================== -->
+        <!-- COURSE DETAIL PAGE                         -->
+        <!-- ========================================== -->
+        <template id="course_detail_page" name="Detail Kursus">
+            <t t-call="website.layout">
+                <div id="wrap" class="oe_structure">
+                    <!-- COURSE HEADER -->
+                    <section style="background: linear-gradient(135deg, #0f0c29, #302b63); padding: 60px 0 40px;">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-8">
+                                    <a t-attf-href="/curriculum/#{course.path_id.code}" class="text-decoration-none mb-3 d-inline-block" style="color: #00d2ff;">
+                                        <i class="fa fa-arrow-left"/> <t t-esc="course.path_id.name"/>
+                                    </a>
+                                    <div class="d-flex align-items-center gap-2 mb-3">
+                                        <span class="badge" style="background: #00d2ff; color: #000; font-weight: 600;">
+                                            <t t-esc="dict(course._fields['level'].selection).get(course.level)"/>
+                                        </span>
+                                        <span class="text-light small" t-esc="course.path_id.name"/>
+                                    </div>
+                                    <h1 class="display-6 fw-bold text-white mb-3" t-esc="course.name"/>
+                                    <p class="lead mb-4" style="color: #b8c6db;" t-esc="course.short_description or course.description"/>
+                                    <div class="d-flex gap-4 text-light">
+                                        <span><i class="fa fa-clock-o"/> <t t-esc="course.duration_weeks"/> minggu</span>
+                                        <span><i class="fa fa-book"/> <t t-esc="course.module_count"/> modul</span>
+                                        <span><i class="fa fa-list"/> <t t-esc="course.lesson_count"/> materi</span>
+                                        <span t-if="course.instructor_name"><i class="fa fa-user"/> <t t-esc="course.instructor_name"/></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- COURSE CONTENT -->
+                    <section class="py-5">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-8">
+                                    <!-- What You'll Learn -->
+                                    <div t-if="course.what_you_learn" class="card mb-4 border-0 shadow-sm" style="border-radius: 16px;">
+                                        <div class="card-body p-4">
+                                            <h5 class="fw-bold mb-3"><i class="fa fa-check-circle text-success"/> Yang Akan Anda Pelajari</h5>
+                                            <div class="row">
+                                                <t t-foreach="(course.what_you_learn or '').split('\n')" t-as="item">
+                                                    <t t-if="item.strip()">
+                                                        <div class="col-md-6 mb-2">
+                                                            <div class="d-flex align-items-start gap-2">
+                                                                <i class="fa fa-check text-success mt-1"/>
+                                                                <span t-esc="item.strip()"/>
+                                                            </div>
+                                                        </div>
+                                                    </t>
+                                                </t>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Description -->
+                                    <div class="card mb-4 border-0 shadow-sm" style="border-radius: 16px;">
+                                        <div class="card-body p-4">
+                                            <h5 class="fw-bold mb-3">Tentang Kursus Ini</h5>
+                                            <div t-esc="course.description" t-options="{'widget': 'html'}"/>
+                                        </div>
+                                    </div>
+
+                                    <!-- Modules -->
+                                    <h4 class="fw-bold mb-3">Modul Pembelajaran</h4>
+                                    <div class="accordion" id="moduleAccordion">
+                                        <t t-foreach="course.module_ids" t-as="module">
+                                            <div class="card mb-3 border-0 shadow-sm" style="border-radius: 12px;">
+                                                <div class="card-header p-0" style="border-radius: 12px;">
+                                                    <button class="btn w-100 text-start p-3" type="button"
+                                                            t-attf-data-bs-toggle="collapse"
+                                                            t-attf-data-bs-target="#module#{module.id}">
+                                                        <div class="d-flex align-items-center justify-content-between">
+                                                            <div class="d-flex align-items-center gap-3">
+                                                                <span class="badge bg-primary rounded-pill" style="min-width: 32px;">
+                                                                    <t t-esc="module.sequence"/>
+                                                                </span>
+                                                                <div>
+                                                                    <h6 class="fw-bold mb-0" t-esc="module.name"/>
+                                                                    <small class="text-muted">
+                                                                        <t t-esc="module.lesson_count"/> materi · ~<t t-esc="int(module.estimated_hours)"/> jam
+                                                                    </small>
+                                                                </div>
+                                                            </div>
+                                                            <i class="fa fa-chevron-down text-muted"/>
+                                                        </div>
+                                                    </button>
+                                                </div>
+                                                <div t-attf-id="module#{module.id}" class="collapse"
+                                                     t-attf-data-bs-parent="#moduleAccordion">
+                                                    <div class="card-body p-0">
+                                                        <t t-foreach="module.lesson_ids" t-as="lesson">
+                                                            <div class="d-flex align-items-center justify-content-between p-3 border-bottom">
+                                                                <div class="d-flex align-items-center gap-3">
+                                                                    <i t-if="lesson.lesson_type == 'text'" class="fa fa-file-text-o text-primary"/>
+                                                                    <i t-if="lesson.lesson_type == 'video'" class="fa fa-play-circle text-danger"/>
+                                                                    <i t-if="lesson.lesson_type == 'lab'" class="fa fa-terminal text-success"/>
+                                                                    <i t-if="lesson.lesson_type == 'quiz'" class="fa fa-question-circle text-warning"/>
+                                                                    <div>
+                                                                        <span t-esc="lesson.name"/>
+                                                                        <br/>
+                                                                        <small class="text-muted">
+                                                                            <t t-esc="lesson.duration_minutes"/> menit
+                                                                            <t t-if="lesson.is_preview"> · <span class="badge bg-success" style="font-size: 0.7em;">Preview Gratis</span></t>
+                                                                        </small>
+                                                                    </div>
+                                                                </div>
+                                                                <span class="badge bg-light text-dark">
+                                                                    <t t-esc="dict(lesson._fields['lesson_type'].selection).get(lesson.lesson_type)"/>
+                                                                </span>
+                                                            </div>
+                                                        </t>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+
+                                <!-- SIDEBAR -->
+                                <div class="col-lg-4">
+                                    <div class="card border-0 shadow-sm sticky-top" style="border-radius: 16px; top: 20px;">
+                                        <div class="card-body p-4">
+                                            <h5 class="fw-bold mb-3">Ringkasan Kursus</h5>
+                                            <table class="table table-borderless mb-4">
+                                                <tr>
+                                                    <td class="text-muted">Level</td>
+                                                    <td class="fw-bold">
+                                                        <t t-esc="dict(course._fields['level'].selection).get(course.level)"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-muted">Durasi</td>
+                                                    <td><t t-esc="course.duration_weeks"/> minggu</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-muted">Total Jam</td>
+                                                    <td><t t-esc="course.total_hours"/> jam</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-muted">Modul</td>
+                                                    <td><t t-esc="course.module_count"/> modul</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-muted">Materi</td>
+                                                    <td><t t-esc="course.lesson_count"/> materi</td>
+                                                </tr>
+                                                <tr t-if="course.instructor_name">
+                                                    <td class="text-muted">Instructor</td>
+                                                    <td><t t-esc="course.instructor_name"/></td>
+                                                </tr>
+                                            </table>
+
+                                            <t t-if="course.is_free">
+                                                <div class="alert alert-success text-center mb-0" style="border-radius: 10px;">
+                                                    <i class="fa fa-gift"/> <strong>GRATIS</strong>
+                                                </div>
+                                            </t>
+                                            <t t-else="">
+                                                <div class="text-center mb-3">
+                                                    <h4 class="fw-bold text-primary">Rp <t t-esc="'{:,.0f}'.format(course.price)"/></h4>
+                                                </div>
+                                            </t>
+
+                                            <button class="btn btn-primary w-100 py-3 mt-3" style="border-radius: 10px; font-weight: 600; font-size: 1.1em;">
+                                                <i class="fa fa-rocket"/> Mulai Belajar
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </t>
+        </template>
+
+    </data>
+</odoo>

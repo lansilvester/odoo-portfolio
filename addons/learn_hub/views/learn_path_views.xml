@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- ========== LEARN PATH VIEWS ========== -->
+        <record id="learn_path_view_tree" model="ir.ui.view">
+            <field name="name">learn.path.tree</field>
+            <field name="model">learn.path</field>
+            <field name="arch" type="xml">
+                <tree string="Jalur Pembelajaran" decoration-info="state == 'draft'" decoration-success="state == 'published'">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="path_type" widget="badge"/>
+                    <field name="course_count"/>
+                    <field name="state" widget="badge"/>
+                    <field name="website_published" widget="boolean_toggle"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="learn_path_view_form" model="ir.ui.view">
+            <field name="name">learn.path.form</field>
+            <field name="model">learn.path</field>
+            <field name="arch" type="xml">
+                <form string="Jalur Pembelajaran">
+                    <header>
+                        <button name="action_publish" type="object" string="Toggle Publish" class="oe_highlight"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <field name="image_1920" widget="image" class="oe_avatar"/>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1><field name="name" placeholder="Nama Jalur"/></h1>
+                            <label for="code"/>
+                            <h2><field name="code" placeholder="CODING / NETWORKING"/></h2>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="path_type"/>
+                                <field name="icon_class"/>
+                                <field name="color" widget="color"/>
+                            </group>
+                            <group>
+                                <field name="course_count"/>
+                                <field name="website_published"/>
+                            </group>
+                        </group>
+                        <group string="Deskripsi">
+                            <field name="short_description"/>
+                            <field name="description" placeholder="Deskripsi jalur pembelajaran..."/>
+                        </group>
+                        <notebook>
+                            <page string="Kursus" name="courses">
+                                <field name="course_ids">
+                                    <tree>
+                                        <field name="sequence" widget="handle"/>
+                                        <field name="name"/>
+                                        <field name="code"/>
+                                        <field name="level" widget="badge"/>
+                                        <field name="duration_weeks"/>
+                                        <field name="module_count"/>
+                                        <field name="website_published" widget="boolean_toggle"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="learn_path_action" model="ir.actions.act_window">
+            <field name="name">Jalur Pembelajaran</field>
+            <field name="res_model">learn.path</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem id="menu_learn_root" name="LearnHub" sequence="30" web_icon="learn_hub,static/description/icon.png"/>
+        <menuitem id="menu_learn_path" name="Jalur Pembelajaran" parent="menu_learn_root" action="learn_path_action" sequence="10"/>
+
+        <!-- ========== LEARN COURSE VIEWS ========== -->
+        <record id="learn_course_view_tree" model="ir.ui.view">
+            <field name="name">learn.course.tree</field>
+            <field name="model">learn.course</field>
+            <field name="arch" type="xml">
+                <tree string="Kursus" decoration-info="state == 'draft'" decoration-success="state == 'published'">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="path_id"/>
+                    <field name="level" widget="badge"/>
+                    <field name="duration_weeks"/>
+                    <field name="module_count"/>
+                    <field name="lesson_count"/>
+                    <field name="state" widget="badge" column_invisible="True"/>
+                    <field name="website_published" widget="boolean_toggle"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="learn_course_view_form" model="ir.ui.view">
+            <field name="name">learn.course.form</field>
+            <field name="model">learn.course</field>
+            <field name="arch" type="xml">
+                <form string="Kursus">
+                    <header>
+                        <button name="action_publish" type="object" string="Toggle Publish"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <field name="image_1920" widget="image" class="oe_avatar"/>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1><field name="name" placeholder="Nama Kursus"/></h1>
+                        </div>
+                        <group>
+                            <group string="Informasi Kursus">
+                                <field name="code"/>
+                                <field name="path_id"/>
+                                <field name="level"/>
+                                <field name="duration_weeks"/>
+                                <field name="total_hours"/>
+                            </group>
+                            <group string="Harga &amp; Instructor">
+                                <field name="is_free"/>
+                                <field name="price" invisible="is_free"/>
+                                <field name="instructor_name"/>
+                                <field name="website_published"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Deskripsi" name="desc">
+                                <group>
+                                    <field name="short_description"/>
+                                    <field name="description" placeholder="Deskripsi kursus..."/>
+                                    <field name="what_you_learn" placeholder="Satu poin per baris...&#10;- Paham dasar Python&#10;- Membuat aplikasi web&#10;- dll"/>
+                                </group>
+                            </page>
+                            <page string="Prasyarat" name="prereq">
+                                <field name="prerequisite_ids" widget="many2many_tags"/>
+                                <field name="next_course_ids" string="Membuka ke Kursus" widget="many2many_tags"/>
+                            </page>
+                            <page string="Modul" name="modules">
+                                <field name="module_ids">
+                                    <tree>
+                                        <field name="sequence" widget="handle"/>
+                                        <field name="name"/>
+                                        <field name="lesson_count"/>
+                                        <field name="estimated_hours"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="learn_course_action" model="ir.actions.act_window">
+            <field name="name">Kursus</field>
+            <field name="res_model">learn.course</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem id="menu_learn_course" name="Kursus" parent="menu_learn_root" action="learn_course_action" sequence="20"/>
+
+        <!-- ========== LEARN MODULE VIEWS ========== -->
+        <record id="learn_module_view_tree" model="ir.ui.view">
+            <field name="name">learn.module.tree</field>
+            <field name="model">learn.module</field>
+            <field name="arch" type="xml">
+                <tree string="Modul">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="course_id"/>
+                    <field name="lesson_count"/>
+                    <field name="estimated_hours"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="learn_module_view_form" model="ir.ui.view">
+            <field name="name">learn.module.form</field>
+            <field name="model">learn.module</field>
+            <field name="arch" type="xml">
+                <form string="Modul">
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1><field name="name" placeholder="Nama Modul"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="course_id"/>
+                                <field name="sequence"/>
+                            </group>
+                            <group>
+                                <field name="estimated_hours"/>
+                                <field name="icon_class"/>
+                            </group>
+                        </group>
+                        <field name="description"/>
+                        <notebook>
+                            <page string="Materi" name="lessons">
+                                <field name="lesson_ids">
+                                    <tree>
+                                        <field name="sequence" widget="handle"/>
+                                        <field name="name"/>
+                                        <field name="lesson_type" widget="badge"/>
+                                        <field name="duration_minutes"/>
+                                        <field name="is_preview" widget="boolean_toggle"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="learn_module_action" model="ir.actions.act_window">
+            <field name="name">Modul</field>
+            <field name="res_model">learn.module</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem id="menu_learn_module" name="Modul" parent="menu_learn_root" action="learn_module_action" sequence="30"/>
+
+        <!-- ========== LEARN LESSON VIEWS ========== -->
+        <record id="learn_lesson_view_tree" model="ir.ui.view">
+            <field name="name">learn.lesson.tree</field>
+            <field name="model">learn.lesson</field>
+            <field name="arch" type="xml">
+                <tree string="Materi">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="module_id"/>
+                    <field name="lesson_type" widget="badge"/>
+                    <field name="duration_minutes"/>
+                    <field name="is_preview" widget="boolean_toggle"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="learn_lesson_view_form" model="ir.ui.view">
+            <field name="name">learn.lesson.form</field>
+            <field name="model">learn.lesson</field>
+            <field name="arch" type="xml">
+                <form string="Materi">
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1><field name="name" placeholder="Judul Materi"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="module_id"/>
+                                <field name="sequence"/>
+                                <field name="lesson_type"/>
+                            </group>
+                            <group>
+                                <field name="duration_minutes"/>
+                                <field name="video_url" invisible="lesson_type != 'video'"/>
+                                <field name="is_preview"/>
+                            </group>
+                        </group>
+                        <field name="content" placeholder="Konten materi pembelajaran..."/>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="learn_lesson_action" model="ir.actions.act_window">
+            <field name="name">Materi</field>
+            <field name="res_model">learn.lesson</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem id="menu_learn_lesson" name="Materi" parent="menu_learn_root" action="learn_lesson_action" sequence="40"/>
+    </data>
+</odoo>

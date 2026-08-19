@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_learn_path_user,learn.path.user,model_learn_path,base.group_user,1,0,0,0
+access_learn_path_manager,learn.path.manager,model_learn_path,base.group_system,1,1,1,1
+access_learn_course_user,learn.course.user,model_learn_course,base.group_user,1,0,0,0
+access_learn_course_manager,learn.course.manager,model_learn_course,base.group_system,1,1,1,1
+access_learn_module_user,learn.module.user,model_learn_module,base.group_user,1,0,0,0
+access_learn_module_manager,learn.module.manager,model_learn_module,base.group_system,1,1,1,1
+access_learn_lesson_user,learn.lesson.user,model_learn_lesson,base.group_user,1,0,0,0
+access_learn_lesson_manager,learn.lesson.manager,model_learn_lesson,base.group_system,1,1,1,1

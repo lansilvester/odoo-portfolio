@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ======================================== -->
+        <!-- CODING PATH                              -->
+        <!-- ======================================== -->
+        <record id="path_coding" model="learn.path">
+            <field name="name">Full-Stack Developer</field>
+            <field name="code">coding</field>
+            <field name="path_type">coding</field>
+            <field name="description">Jalur pembelajaran lengkap untuk menjadi Full-Stack Developer. Mulai dari dasar pemrograman hingga membangun aplikasi web profesional.</field>
+            <field name="short_description">Dari nol hingga full-stack developer profesional</field>
+            <field name="icon_class">fa-code</field>
+            <field name="color">1</field>
+            <field name="website_published">True</field>
+            <field name="state">published</field>
+        </record>
+
+        <record id="course_python" model="learn.course">
+            <field name="name">Python Fundamental</field>
+            <field name="code">COD-PY</field>
+            <field name="path_id" ref="path_coding"/>
+            <field name="level">beginner</field>
+            <field name="sequence">1</field>
+            <field name="duration_weeks">8</field>
+            <field name="total_hours">60</field>
+            <field name="is_free">True</field>
+            <field name="description">Python adalah bahasa pemrograman paling populer di dunia. Cocok untuk pemula, powerful untuk profesional. Kursus ini mengajarkan dasar Python dari scratch hingga bisa membuat program nyata.</field>
+            <field name="short_description">Bahasa pemrograman paling populer — mulai dari nol</field>
+            <field name="what_you_learn">Setup environment Python&#10;Variabel, tipe data, dan operator&#10;Control flow (if, for, while)&#10;Function dan module&#10;Object-Oriented Programming (OOP)&#10;File handling dan error handling&#10;Project mini: Calculator &amp; Todo App</field>
+            <field name="website_published">True</field>
+            <field name="state">published</field>
+            <field name="instructor_name">LearnHub Team</field>
+        </record>
+
+        <record id="course_javascript" model="learn.course">
+            <field name="name">JavaScript Fundamental</field>
+            <field name="code">COD-JS</field>
+            <field name="path_id" ref="path_coding"/>
+            <field name="level">beginner</field>
+            <field name="sequence">2</field>
+            <field name="duration_weeks">8</field>
+            <field name="total_hours">60</field>
+            <field name="is_free">True</field>
+            <field name="description">JavaScript adalah bahasa web. Setiap website menggunakan JavaScript. Kursus ini mengajarkan JavaScript modern (ES6+) dari dasar hingga DOM manipulation.</field>
+            <field name="short_description">Bahasa wajib untuk web developer — dasar hingga modern</field>
+            <field name="what_you_learn">Setup environment &amp; browser console&#10;Variabel, tipe data, operator&#10;Function, arrow function, callback&#10;Array dan Object methods&#10;DOM Manipulation&#10;Event handling&#10;Fetch API dan asynchronous&#10;Project: Interactive Web App</field>
+            <field name="website_published">True</field>
+            <field name="state">published</field>
+            <field name="instructor_name">LearnHub Team</field>
+        </record>
+
+        <record id="course_php" model="learn.course">
+            <field name="name">PHP &amp; MySQL</field>
+            <field name="code">COD-PHP</field>
+            <field name="path_id" ref="path_coding"/>
+            <field name="level">intermediate</field>
+            <field name="sequence">3</field>
+            <field name="duration_weeks">10</field>
+            <field name="total_hours">80</field>
+            <field name="is_free">False</field>
+            <field name="price">299000</field>
+            <field name="description">PHP adalah backbone internet — menggerakkan 78% website di dunia. Kursus ini mengajarkan PHP modern (8.x) dengan integrasi MySQL untuk membangun backend aplikasi web yang robust.</field>
+            <field name="short_description">Backend development dengan bahasa paling banyak dipakai di web</field>
+            <field name="what_you_learn">Setup PHP 8.x &amp; MySQL&#10;Syntax dasar PHP&#10;Form handling &amp; validation&#10;CRUD operations dengan MySQL&#10;PDO &amp; prepared statements&#10;Session &amp; authentication&#10;Project: Sistem Absensi Online</field>
+            <field name="website_published">True</field>
+            <field name="state">published</field>
+            <field name="instructor_name">LearnHub Team</field>
+        </record>
+
+        <record id="course_react" model="learn.course">
+            <field name="name">React.js Frontend</field>
+            <field name="code">COD-REACT</field>
+            <field name="path_id" ref="path_coding"/>
+            <field name="level">intermediate</field>
+            <field name="sequence">4</field>
+            <field name="duration_weeks">10</field>
+            <field name="total_hours">80</field>
+            <field name="is_free">False</field>
+            <field name="price">349000</field>
+            <field name="prerequisite_ids" eval="[(6, 0, [ref('course_javascript')])]"/>
+            <field name="description">React adalah library frontend paling populer di dunia. Dipakai oleh Facebook, Instagram, Netflix, dan ribuan startup. Pelajari component-based architecture, hooks, dan state management.</field>
+            <field name="short_description">Library frontend #1 dunia — bangun UI modern &amp; interaktif</field>
+            <field name="what_you_learn">JSX dan Component structure&#10;Props dan State (useState, useEffect)&#10;Event handling di React&#10;Conditional rendering &amp; lists&#10;React Router (SPA navigation)&#10;API integration dengan Axios&#10;Project: Dashboard Aplikasi</field>
+            <field name="website_published">True</field>
+            <field name="state">published</field>
+            <field name="instructor_name">LearnHub Team</field>
+        </record>
+
+        <record id="course_laravel" model="learn.course">
+            <field name="name">Laravel Framework</field>
+            <field name="code">COD-LARAVEL</field>
+            <field name="path_id" ref="path_coding"/>
+            <field name="level">advanced</field>
+            <field name="sequence">5</field>
+            <field name="duration_weeks">12</field>
+            <field name="total_hours">100</field>
+            <field name="is_free">False</field>
+            <field name="price">499000</field>
+            <field name="prerequisite_ids" eval="[(6, 0, [ref('course_php')])]"/>
+            <field name="description">Laravel adalah PHP framework paling elegan. Pelajari MVC architecture, Eloquent ORM, Blade templating, authentication, REST API, dan deployment. Siap untuk project profesional.</field>
+            <field name="short_description">PHP framework paling elegan — siap untuk project profesional</field>
+            <field name="what_you_learn">Laravel installation &amp; structure&#10;Routing dan middleware&#10;Eloquent ORM &amp; migrations&#10;Blade templating engine&#10;Authentication &amp; authorization&#10;REST API development&#10;Testing &amp; deployment&#10;Project: LMS (Learning Management System)</field>
+            <field name="website_published">True</field>
+            <field name="state">published</field>
+            <field name="instructor_name">LearnHub Team</field>
+        </record>
+
+        <!-- ======================================== -->
+        <!-- NETWORKING PATH                          -->
+        <!-- ======================================== -->
+        <record id="path_networking" model="learn.path">
+            <field name="name">Network Engineer</field>
+            <field name="code">networking</field>
+            <field name="path_type">networking</field>
+            <field name="description">Jalur pembelajaran lengkap untuk menjadi Network Engineer. Mulai dari konsep dasar jaringan hingga konfigurasi server cloud.</field>
+            <field name="short_description">Dari nol hingga network engineer bersertifikat</field>
+            <field name="icon_class">fa-network-wired</field>
+            <field name="color">2</field>
+            <field name="website_published">True</field>
+            <field name="state">published</field>
+        </record>
+
+        <record id="course_linux" model="learn.course">
+            <field name="name">Linux Administration</field>
+            <field name="code">NET-LINUX</field>
+            <field name="path_id" ref="path_networking"/>
+            <field name="level">beginner</field>
+            <field name="sequence">1</field>
+            <field name="duration_weeks">8</field>
+            <field name="total_hours">60</field>
+            <field name="is_free">True</field>
+            <field name="description">Linux adalah sistem operasi untuk server. 96% server top 1 juta dunia berjalan di Linux. Pelajari command line, file system, user management, networking, dan shell scripting.</field>
+            <field name="short_description">OS untuk 96% server dunia — wajib dikuasai</field>
+            <field name="what_you_learn">Linux installation &amp; navigation&#10;File system &amp; permissions&#10;User &amp; group management&#10;Package management (apt/yum)&#10;Process management&#10;Networking commands (ip, ss, netstat)&#10;Shell scripting dasar&#10;Project: Setup Web Server Ubuntu</field>
+            <field name="website_published">True</field>
+            <field name="state">published</field>
+            <field name="instructor_name">LearnHub Team</field>
+        </record>
+
+        <record id="course_ccna" model="learn.course">
+            <field name="name">CCNA Routing &amp; Switching</field>
+            <field name="code">NET-CCNA</field>
+            <field name="path_id" ref="path_networking"/>
+            <field name="level">intermediate</field>
+            <field name="sequence">2</field>
+            <field name="duration_weeks">12</field>
+            <field name="total_hours">100</field>
+            <field name="is_free">False</field>
+            <field name="price">499000</field>
+            <field name="prerequisite_ids" eval="[(6, 0, [ref('course_linux')])]"/>
+            <field name="description">CCNA adalah sertifikasi jaringan paling diakui di dunia. Kursus ini menyiapkan Anda untuk ujian CCNA 200-301: networking fundamentals, routing, switching, dan security.</field>
+            <field name="short_description">Sertifikasi jaringan #1 dunia — persiapan CCNA 200-301</field>
+            <field name="what_you_learn">OSI Model &amp; TCP/IP&#10;IP Addressing &amp; Subnetting&#10;Ethernet &amp; Switching fundamentals&#10;VLAN &amp; Inter-VLAN routing&#10;Static &amp; Dynamic Routing (OSPF)&#10;Access Control Lists (ACL)&#10;NAT &amp; PAT&#10;Network Security basics&#10;Lab: Packet Tracer scenarios</field>
+            <field name="website_published">True</field>
+            <field name="state">published</field>
+            <field name="instructor_name">LearnHub Team</field>
+        </record>
+
+        <record id="course_mikrotik" model="learn.course">
+            <field name="name">MikroTik RouterOS</field>
+            <field name="code">NET-MIKRO</field>
+            <field name="path_id" ref="path_networking"/>
+            <field name="level">intermediate</field>
+            <field name="sequence">3</field>
+            <field name="duration_weeks">8</field>
+            <field name="total_hours">60</field>
+            <field name="is_free">False</field>
+            <field name="price">349000</field>
+            <field name="prerequisite_ids" eval="[(6, 0, [ref('course_linux')])]"/>
+            <field name="description">MikroTik adalah solusi networking populer di Indonesia. Pelajari konfigurasi RouterOS, hotspot, bandwidth management, VPN, dan firewall untuk kebutuhan ISP, kantor, atau warnet.</field>
+            <field name="short_description">RouterOS populer di Indonesia — konfigurasi lengkap</field>
+            <field name="what_you_learn">MikroTik installation &amp; WinBox&#10;Interface &amp; IP configuration&#10;DHCP Server &amp; DNS&#10;Firewall rules &amp; NAT&#10;Hotspot setup&#10;Queue (bandwidth management)&#10;VPN: PPTP, L2TP, OpenVPN&#10;Project: Setup Jaringan Kantor</field>
+            <field name="website_published">True</field>
+            <field name="state">published</field>
+            <field name="instructor_name">LearnHub Team</field>
+        </record>
+
+        <record id="course_aws" model="learn.course">
+            <field name="name">AWS Cloud Fundamental</field>
+            <field name="code">NET-AWS</field>
+            <field name="path_id" ref="path_networking"/>
+            <field name="level">advanced</field>
+            <field name="sequence">4</field>
+            <field name="duration_weeks">10</field>
+            <field name="total_hours">80</field>
+            <field name="is_free">False</field>
+            <field name="price">599000</field>
+            <field name="prerequisite_ids" eval="[(6, 0, [ref('course_linux'), ref('course_ccna')])]"/>
+            <field name="description">AWS adalah cloud platform terbesar di dunia. Pelajari EC2, S3, VPC, RDS, dan deployment. Persiapan untuk sertifikasi AWS Cloud Practitioner.</field>
+            <field name="short_description">Cloud platform #1 dunia — persiapan sertifikasi AWS</field>
+            <field name="what_you_learn">AWS account &amp; Management Console&#10;EC2 (Virtual Server) setup&#10;S3 (Object Storage)&#10;VPC &amp; Networking di cloud&#10;RDS (Managed Database)&#10;IAM &amp; Security&#10;Elastic Beanstalk (deployment)&#10;Project: Deploy aplikasi ke AWS</field>
+            <field name="website_published">True</field>
+            <field name="state">published</field>
+            <field name="instructor_name">LearnHub Team</field>
+        </record>
+
+        <!-- ======================================== -->
+        <!-- MODULES &amp; LESSONS (SAMPLE)              -->
+        <!-- ======================================== -->
+
+        <!-- Python Modules -->
+        <record id="mod_py_1" model="learn.module">
+            <field name="name">Pengenalan Python</field>
+            <field name="sequence">1</field>
+            <field name="course_id" ref="course_python"/>
+            <field name="estimated_hours">8</field>
+            <field name="description">Module pertama untuk memahami apa itu Python, cara install, dan menulis program pertama.</field>
+        </record>
+        <record id="mod_py_2" model="learn.module">
+            <field name="name">Variabel &amp; Tipe Data</field>
+            <field name="sequence">2</field>
+            <field name="course_id" ref="course_python"/>
+            <field name="estimated_hours">10</field>
+            <field name="description">Memahami variabel, tipe data (int, float, string, boolean), dan operator di Python.</field>
+        </record>
+        <record id="mod_py_3" model="learn.module">
+            <field name="name">Control Flow &amp; Loop</field>
+            <field name="sequence">3</field>
+            <field name="course_id" ref="course_python"/>
+            <field name="estimated_hours">10</field>
+            <field name="description">if/elif/else, for loop, while loop, dan list comprehension.</field>
+        </record>
+        <record id="mod_py_4" model="learn.module">
+            <field name="name">Function &amp; Module</field>
+            <field name="sequence">4</field>
+            <field name="course_id" ref="course_python"/>
+            <field name="estimated_hours">10</field>
+            <field name="description">Membuat function, parameter, return value, dan import module.</field>
+        </record>
+        <record id="mod_py_5" model="learn.module">
+            <field name="name">Object-Oriented Programming</field>
+            <field name="sequence">5</field>
+            <field name="course_id" ref="course_python"/>
+            <field name="estimated_hours">12</field>
+            <field name="description">Class, object, inheritance, encapsulation, dan polymorphism.</field>
+        </record>
+
+        <!-- Python Lessons (Module 1) -->
+        <record id="lesson_py_1_1" model="learn.lesson">
+            <field name="name">Apa itu Python?</field>
+            <field name="sequence">1</field>
+            <field name="module_id" ref="mod_py_1"/>
+            <field name="lesson_type">text</field>
+            <field name="duration_minutes">15</field>
+            <field name="is_preview">True</field>
+        </record>
+        <record id="lesson_py_1_2" model="learn.lesson">
+            <field name="name">Install Python di Windows/Mac/Linux</field>
+            <field name="sequence">2</field>
+            <field name="module_id" ref="mod_py_1"/>
+            <field name="lesson_type">lab</field>
+            <field name="duration_minutes">30</field>
+            <field name="is_preview">True</field>
+        </record>
+        <record id="lesson_py_1_3" model="learn.lesson">
+            <field name="name">Hello World &amp; Python Shell</field>
+            <field name="sequence">3</field>
+            <field name="module_id" ref="mod_py_1"/>
+            <field name="lesson_type">lab</field>
+            <field name="duration_minutes">20</field>
+        </record>
+        <record id="lesson_py_1_4" model="learn.lesson">
+            <field name="name">VS Code Setup untuk Python</field>
+            <field name="sequence">4</field>
+            <field name="module_id" ref="mod_py_1"/>
+            <field name="lesson_type">video</field>
+            <field name="duration_minutes">15</field>
+            <field name="is_preview">True</field>
+        </record>
+
+        <!-- Python Lessons (Module 2) -->
+        <record id="lesson_py_2_1" model="learn.lesson">
+            <field name="name">Variabel dan Penamaan</field>
+            <field name="sequence">1</field>
+            <field name="module_id" ref="mod_py_2"/>
+            <field name="lesson_type">text</field>
+            <field name="duration_minutes">20</field>
+        </record>
+        <record id="lesson_py_2_2" model="learn.lesson">
+            <field name="name">Tipe Data: int, float, string, bool</field>
+            <field name="sequence">2</field>
+            <field name="module_id" ref="mod_py_2"/>
+            <field name="lesson_type">text</field>
+            <field name="duration_minutes">25</field>
+        </record>
+        <record id="lesson_py_2_3" model="learn.lesson">
+            <field name="name">Operator Aritmatika &amp; String</field>
+            <field name="sequence">3</field>
+            <field name="module_id" ref="mod_py_2"/>
+            <field name="lesson_type">lab</field>
+            <field name="duration_minutes">30</field>
+        </record>
+
+        <!-- Python Lessons (Module 3) -->
+        <record id="lesson_py_3_1" model="learn.lesson">
+            <field name="name">if/elif/else Statement</field>
+            <field name="sequence">1</field>
+            <field name="module_id" ref="mod_py_3"/>
+            <field name="lesson_type">text</field>
+            <field name="duration_minutes">20</field>
+        </record>
+        <record id="lesson_py_3_2" model="learn.lesson">
+            <field name="name">for Loop &amp; Range</field>
+            <field name="sequence">2</field>
+            <field name="module_id" ref="mod_py_3"/>
+            <field name="lesson_type">text</field>
+            <field name="duration_minutes">20</field>
+        </record>
+        <record id="lesson_py_3_3" model="learn.lesson">
+            <field name="name">while Loop &amp; Break/Continue</field>
+            <field name="sequence">3</field>
+            <field name="module_id" ref="mod_py_3"/>
+            <field name="lesson_type">text</field>
+            <field name="duration_minutes">20</field>
+        </record>
+        <record id="lesson_py_3_4" model="learn.lesson">
+            <field name="name">Quiz: Control Flow</field>
+            <field name="sequence">4</field>
+            <field name="module_id" ref="mod_py_3"/>
+            <field name="lesson_type">quiz</field>
+            <field name="duration_minutes">15</field>
+        </record>
+
+        <!-- JavaScript Modules -->
+        <record id="mod_js_1" model="learn.module">
+            <field name="name">Dasar JavaScript</field>
+            <field name="sequence">1</field>
+            <field name="course_id" ref="course_javascript"/>
+            <field name="estimated_hours">10</field>
+        </record>
+        <record id="mod_js_2" model="learn.module">
+            <field name="name">Function &amp; Scope</field>
+            <field name="sequence">2</field>
+            <field name="course_id" ref="course_javascript"/>
+            <field name="estimated_hours">10</field>
+        </record>
+        <record id="mod_js_3" model="learn.module">
+            <field name="name">DOM Manipulation</field>
+            <field name="sequence">3</field>
+            <field name="course_id" ref="course_javascript"/>
+            <field name="estimated_hours">12</field>
+        </record>
+
+        <!-- JS Lessons -->
+        <record id="lesson_js_1_1" model="learn.lesson">
+            <field name="name">JavaScript di Browser &amp; Node.js</field>
+            <field name="sequence">1</field>
+            <field name="module_id" ref="mod_js_1"/>
+            <field name="lesson_type">text</field>
+            <field name="duration_minutes">15</field>
+            <field name="is_preview">True</field>
+        </record>
+        <record id="lesson_js_1_2" model="learn.lesson">
+            <field name="name">Variabel: var, let, const</field>
+            <field name="sequence">2</field>
+            <field name="module_id" ref="mod_js_1"/>
+            <field name="lesson_type">text</field>
+            <field name="duration_minutes">20</field>
+        </record>
+        <record id="lesson_js_2_1" model="learn.lesson">
+            <field name="name">Arrow Function &amp; Callback</field>
+            <field name="sequence">1</field>
+            <field name="module_id" ref="mod_js_2"/>
+            <field name="lesson_type">text</field>
+            <field name="duration_minutes">25</field>
+        </record>
+        <record id="lesson_js_3_1" model="learn.lesson">
+            <field name="name">DOM Selection &amp; Manipulation</field>
+            <field name="sequence">1</field>
+            <field name="module_id" ref="mod_js_3"/>
+            <field name="lesson_type">lab</field>
+            <field name="duration_minutes">30</field>
+        </record>
+
+        <!-- PHP Modules -->
+        <record id="mod_php_1" model="learn.module">
+            <field name="name">Setup &amp; Dasar PHP</field>
+            <field name="sequence">1</field>
+            <field name="course_id" ref="course_php"/>
+            <field name="estimated_hours">10</field>
+        </record>
+        <record id="mod_php_2" model="learn.module">
+            <field name="name">Form Handling &amp; CRUD</field>
+            <field name="sequence">2</field>
+            <field name="course_id" ref="course_php"/>
+            <field name="estimated_hours">15</field>
+        </record>
+        <record id="mod_php_3" model="learn.module">
+            <field name="name">MySQL Integration</field>
+            <field name="sequence">3</field>
+            <field name="course_id" ref="course_php"/>
+            <field name="estimated_hours">15</field>
+        </record>
+        <record id="mod_php_4" model="learn.module">
+            <field name="name">Authentication &amp; Security</field>
+            <field name="sequence">4</field>
+            <field name="course_id" ref="course_php"/>
+            <field name="estimated_hours">12</field>
+        </record>
+
+        <record id="lesson_php_1_1" model="learn.lesson">
+            <field name="name">Install PHP &amp; XAMPP</field>
+            <field name="sequence">1</field>
+            <field name="module_id" ref="mod_php_1"/>
+            <field name="lesson_type">lab</field>
+            <field name="duration_minutes">20</field>
+            <field name="is_preview">True</field>
+        </record>
+
+        <!-- Linux Modules -->
+        <record id="mod_linux_1" model="learn.module">
+            <field name="name">Linux Command Line</field>
+            <field name="sequence">1</field>
+            <field name="course_id" ref="course_linux"/>
+            <field name="estimated_hours">10</field>
+        </record>
+        <record id="mod_linux_2" model="learn.module">
+            <field name="name">File System &amp; Permissions</field>
+            <field name="sequence">2</field>
+            <field name="course_id" ref="course_linux"/>
+            <field name="estimated_hours">10</field>
+        </record>
+        <record id="mod_linux_3" model="learn.module">
+            <field name="name">Networking di Linux</field>
+            <field name="sequence">3</field>
+            <field name="course_id" ref="course_linux"/>
+            <field name="estimated_hours">12</field>
+        </record>
+
+        <record id="lesson_linux_1_1" model="learn.lesson">
+            <field name="name">Install Ubuntu Server</field>
+            <field name="sequence">1</field>
+            <field name="module_id" ref="mod_linux_1"/>
+            <field name="lesson_type">lab</field>
+            <field name="duration_minutes">30</field>
+            <field name="is_preview">True</field>
+        </record>
+        <record id="lesson_linux_1_2" model="learn.lesson">
+            <field name="name">Navigasi File System: cd, ls, pwd</field>
+            <field name="sequence">2</field>
+            <field name="module_id" ref="mod_linux_1"/>
+            <field name="lesson_type">lab</field>
+            <field name="duration_minutes">20</field>
+        </record>
+
+        <!-- CCNA Modules -->
+        <record id="mod_ccna_1" model="learn.module">
+            <field name="name">Networking Fundamentals</field>
+            <field name="sequence">1</field>
+            <field name="course_id" ref="course_ccna"/>
+            <field name="estimated_hours">15</field>
+        </record>
+        <record id="mod_ccna_2" model="learn.module">
+            <field name="name">IP Addressing &amp; Subnetting</field>
+            <field name="sequence">2</field>
+            <field name="course_id" ref="course_ccna"/>
+            <field name="estimated_hours">15</field>
+        </record>
+        <record id="mod_ccna_3" model="learn.module">
+            <field name="name">Switching &amp; VLAN</field>
+            <field name="sequence">3</field>
+            <field name="course_id" ref="course_ccna"/>
+            <field name="estimated_hours">15</field>
+        </record>
+        <record id="mod_ccna_4" model="learn.module">
+            <field name="name">Routing OSPF</field>
+            <field name="sequence">4</field>
+            <field name="course_id" ref="course_ccna"/>
+            <field name="estimated_hours">15</field>
+        </record>
+
+        <record id="lesson_ccna_1_1" model="learn.lesson">
+            <field name="name">OSI Model 7 Layer</field>
+            <field name="sequence">1</field>
+            <field name="module_id" ref="mod_ccna_1"/>
+            <field name="lesson_type">text</field>
+            <field name="duration_minutes">25</field>
+            <field name="is_preview">True</field>
+        </record>
+
+        <!-- MikroTik Modules -->
+        <record id="mod_mikro_1" model="learn.module">
+            <field name="name">RouterOS Basics</field>
+            <field name="sequence">1</field>
+            <field name="course_id" ref="course_mikrotik"/>
+            <field name="estimated_hours">10</field>
+        </record>
+        <record id="mod_mikro_2" model="learn.module">
+            <field name="name">Hotspot &amp; Bandwidth Management</field>
+            <field name="sequence">2</field>
+            <field name="course_id" ref="course_mikrotik"/>
+            <field name="estimated_hours">12</field>
+        </record>
+        <record id="mod_mikro_3" model="learn.module">
+            <field name="name">Firewall &amp; VPN</field>
+            <field name="sequence">3</field>
+            <field name="course_id" ref="course_mikrotik"/>
+            <field name="estimated_hours">12</field>
+        </record>
+
+        <!-- AWS Modules -->
+        <record id="mod_aws_1" model="learn.module">
+            <field name="name">AWS Console &amp; EC2</field>
+            <field name="sequence">1</field>
+            <field name="course_id" ref="course_aws"/>
+            <field name="estimated_hours">12</field>
+        </record>
+        <record id="mod_aws_2" model="learn.module">
+            <field name="name">S3 &amp; Storage</field>
+            <field name="sequence">2</field>
+            <field name="course_id" ref="course_aws"/>
+            <field name="estimated_hours">10</field>
+        </record>
+        <record id="mod_aws_3" model="learn.module">
+            <field name="name">VPC &amp; Networking</field>
+            <field name="sequence">3</field>
+            <field name="course_id" ref="course_aws"/>
+            <field name="estimated_hours">12</field>
+        </record>
+
+    </data>
+</odoo>
